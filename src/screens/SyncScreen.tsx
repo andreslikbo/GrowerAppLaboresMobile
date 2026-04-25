@@ -14,11 +14,12 @@ import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { syncService } from '../services/sync';
-import { isOnline } from '../services/connectivity';
+import { isOnline, useIsOnline } from '../services/connectivity';
 import { getPendingCount } from '../db/repositories/laborRepo';
 import { useSessionStore } from '../stores/sessionStore';
 import { useUIStore } from '../stores/uiStore';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { OfflineBanner } from '../components/OfflineBanner';
 import { formatDate } from '../utils/format';
 
 const LAST_SYNC_KEY = 'last_sync';
@@ -34,6 +35,7 @@ export function SyncScreen() {
   const [progressTotal, setProgressTotal] = useState(0);
   const [lastSync, setLastSync] = useState<string | null>(null);
   const [noConnectionDialog, setNoConnectionDialog] = useState(false);
+  const online = useIsOnline();
 
   const loadState = useCallback(async () => {
     const [count, ls] = await Promise.all([
@@ -84,6 +86,7 @@ export function SyncScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }} edges={['bottom']}>
+      <OfflineBanner visible={!online} />
       <ScrollView contentContainerStyle={styles.scroll}>
         <Surface style={styles.card} elevation={2}>
           <Text variant="titleMedium" style={styles.cardTitle}>

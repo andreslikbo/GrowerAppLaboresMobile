@@ -25,6 +25,7 @@
       ]
     },
     "plugins": [
+      "expo-system-ui",
       [
         "expo-splash-screen",
         {

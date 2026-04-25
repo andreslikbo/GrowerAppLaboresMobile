@@ -13,9 +13,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { syncService } from '../services/sync';
-import { isOnline } from '../services/connectivity';
+import { isOnline, useIsOnline } from '../services/connectivity';
 import { useUIStore } from '../stores/uiStore';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { OfflineBanner } from '../components/OfflineBanner';
 import { formatDate } from '../utils/format';
 
 const LAST_UPDATE_KEY = 'last_catalog_update';
@@ -30,6 +31,7 @@ export function UpdateScreen() {
   const [totalTables] = useState(4);
   const [lastUpdate, setLastUpdate] = useState<string | null>(null);
   const [noConnectionDialog, setNoConnectionDialog] = useState(false);
+  const online = useIsOnline();
 
   useEffect(() => {
     AsyncStorage.getItem(LAST_UPDATE_KEY).then((v) => setLastUpdate(v));
@@ -75,6 +77,7 @@ export function UpdateScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }} edges={['bottom']}>
+      <OfflineBanner visible={!online} />
       <ScrollView contentContainerStyle={styles.scroll}>
         <Surface style={styles.card} elevation={2}>
           <Text variant="titleMedium" style={styles.cardTitle}>
