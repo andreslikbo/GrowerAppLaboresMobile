@@ -12,6 +12,7 @@
       "backgroundColor": "#1B5E20"
     },
     "android": {
+      "newArchEnabled": true,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1B5E20"
@@ -21,10 +22,13 @@
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION",
         "ACCESS_NETWORK_STATE",
-        "INTERNET"
+        "INTERNET",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
       ]
     },
     "plugins": [
+      "expo-dev-client",
       "expo-system-ui",
       [
         "expo-splash-screen",
@@ -40,12 +44,14 @@
         {
           "locationAlwaysAndWhenInUsePermission": "Esta aplicación necesita acceso a la ubicación para registrar las coordenadas de cada labor capturada."
         }
-      ]
+      ],
+      "expo-sqlite"
     ],
     "extra": {
       "eas": {
-        "projectId": "grower-app-labores"
+        "projectId": "0134f54d-0903-4573-88a6-2b27d2b6712a"
       }
-    }
+    },
+    "owner": "andreslikbo"
   }
 }

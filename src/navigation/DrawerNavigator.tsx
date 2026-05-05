@@ -5,6 +5,7 @@ import { useTheme } from 'react-native-paper';
 
 import { DashboardScreen } from '../screens/DashboardScreen';
 import { CaptureScreen } from '../screens/CaptureScreen';
+import { CorteScreen } from '../screens/CorteScreen';
 import { ReportScreen } from '../screens/ReportScreen';
 import { UpdateScreen } from '../screens/UpdateScreen';
 import { SyncScreen } from '../screens/SyncScreen';
@@ -14,6 +15,7 @@ import { CustomDrawerContent } from './CustomDrawerContent';
 export type DrawerParamList = {
   Dashboard: undefined;
   Capturar: undefined;
+  Corte: undefined;
   Reporte: undefined;
   Actualizacion: undefined;
   Sincronizacion: undefined;
@@ -62,6 +64,16 @@ export function DrawerNavigator() {
           title: 'Capturar Labores',
           drawerIcon: ({ color, size }) => (
             <DrawerIcon name="plus-circle" color={color} size={size} />
+          ),
+        }}
+      />
+      <Drawer.Screen
+        name="Corte"
+        component={CorteScreen}
+        options={{
+          title: 'Capturar Corte',
+          drawerIcon: ({ color, size }) => (
+            <DrawerIcon name="scissors-cutting" color={color} size={size} />
           ),
         }}
       />

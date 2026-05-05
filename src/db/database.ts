@@ -1,10 +1,10 @@
 import * as SQLite from 'expo-sqlite';
 import * as Crypto from 'expo-crypto';
-import { CREATE_TABLES } from './schema';
+import { CREATE_TABLES, CREATE_CORTES_TABLE } from './schema';
 
 let db: SQLite.SQLiteDatabase | null = null;
 
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 export async function getDatabase(): Promise<SQLite.SQLiteDatabase> {
   if (db) return db;
@@ -19,9 +19,16 @@ async function runMigrations(database: SQLite.SQLiteDatabase): Promise<void> {
   );
   const currentVersion = result?.user_version ?? 0;
 
-  if (currentVersion < DB_VERSION) {
+  if (currentVersion < 1) {
     await database.execAsync(CREATE_TABLES);
     await seedAdminUser(database);
+  }
+
+  if (currentVersion < 2) {
+    await database.execAsync(CREATE_CORTES_TABLE);
+  }
+
+  if (currentVersion < DB_VERSION) {
     await database.execAsync(`PRAGMA user_version = ${DB_VERSION}`);
   }
 }
